@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визия за успешния ученик — NWT</title>
+<style>
+:root{--bg:#ffffff;--bg2:#F7F6F2;--border:rgba(0,0,0,0.12);--text:#1a1a18;--text2:#5F5E5A;--text3:#888780;--r:10px;--rs:6px}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1C1A;--bg2:#252523;--border:rgba(255,255,255,0.1);--text:#E8E6DC;--text2:#B4B2A9;--text3:#888780}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1.5rem 1rem 4rem}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:1rem;font-weight:500;text-align:center;margin-bottom:.25rem;color:var(--text)}
+.sub{font-size:.75rem;color:var(--text2);text-align:center;margin-bottom:1.25rem;line-height:1.5}
+.hint{font-size:11px;color:var(--text3);text-align:center;margin-bottom:1rem}
+.sky{background:#daeeff;border-radius:10px 10px 0 0;padding:.75rem 1rem 0;position:relative;overflow:hidden;min-height:36px}
+.sun{width:30px;height:30px;background:#EF9F27;border-radius:50%;position:absolute;top:8px;right:50px}
+.cloud{background:white;border-radius:20px;position:absolute;opacity:.9}
+.c1{width:52px;height:15px;top:9px;left:32px}
+.c2{width:36px;height:11px;top:5px;left:50px}
+.c3{width:42px;height:13px;top:14px;right:90px}
+.roof-wrap{position:relative;height:70px;margin:0 10px}
+svg.roof{display:block;width:100%;height:100%}
+.house-body{background:var(--bg);border:0.5px solid var(--border);margin:0 10px;padding:8px 8px 0;border-top:none}
+.storey{display:grid;gap:6px;margin-bottom:6px}
+.s1{grid-template-columns:1fr}
+.s2{grid-template-columns:1fr 1fr}
+.room{border-radius:var(--rs);padding:10px 32px 10px 11px;cursor:pointer;transition:all .15s;border:0.5px solid transparent;position:relative}
+.room:hover{filter:brightness(.96)}
+.room-lbl{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.room-title{font-size:12px;font-weight:500;line-height:1.3;margin-bottom:1px}
+.room-sub{font-size:10px;line-height:1.3;opacity:.72}
+.room-arr{position:absolute;right:9px;bottom:8px;font-size:11px;opacity:.35}
+.elev-strip{position:absolute;right:6px;top:0;bottom:0;width:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.elev-line{position:absolute;width:2px;top:0;bottom:0;background:#FAEEDA;left:50%;transform:translateX(-50%)}
+.elev-btn{width:14px;height:16px;background:#EF9F27;border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;font-size:8px;color:white;font-weight:500}
+.elev-btn:hover{filter:brightness(.88)}
+.wall-panels{display:grid;grid-template-columns:34px 1fr 34px;gap:0;margin:0 10px}
+.wp{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 3px;cursor:pointer;border:0.5px solid var(--border);transition:all .15s}
+.wp:hover{background:var(--bg2)}
+.wp-left{border-right:none}
+.wp-right{border-left:none}
+.wp-label{font-size:8px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;writing-mode:vertical-rl;transform:rotate(180deg);color:#534AB7;line-height:1.2}
+.wp-bar{width:5px;border-radius:2px;margin-top:5px}
+.wp-main{border-left:0.5px solid var(--border);border-right:0.5px solid var(--border)}
+.found-wrap{margin:0 10px;background:#E6F1FB;border:0.5px solid #85B7EB;border-top:none;border-radius:0 0 var(--rs) var(--rs);padding:8px 10px 10px}
+.found-header{text-align:center;margin-bottom:7px}
+.found-title{font-size:10px;font-weight:500;color:#0C447C;text-transform:uppercase;letter-spacing:.06em;margin-bottom:1px}
+.found-sub{font-size:9px;color:#185FA5}
+.found-cols{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.fc{background:#B5D4F4;border:0.5px solid #85B7EB;border-radius:var(--rs);padding:7px 9px;cursor:pointer;transition:all .15s}
+.fc:hover{filter:brightness(.96)}
+.fct{font-size:11px;font-weight:500;color:#0C447C;margin-bottom:2px}
+.fcs{font-size:9px;color:#185FA5;line-height:1.3}
+.ground{height:7px;margin:0 10px;background:#9FE1CB;border-radius:0 0 3px 3px}
+.grass{height:5px;margin:0 6px;background:#5DCAA5;border-radius:0 0 5px 5px;opacity:.5}
+.leg{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text3)}
+.ld{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.dp{border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:1rem}
+.dp-head{padding:10px 13px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dp-badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:2px}
+.dp-title{font-size:13px;font-weight:500;color:var(--text)}
+.dp-x{font-size:11px;cursor:pointer;padding:2px 7px;border:0.5px solid var(--border);border-radius:var(--rs);background:transparent;color:var(--text3);white-space:nowrap;flex-shrink:0}
+.dp-x:hover{color:var(--text2)}
+.dp-tabs{display:flex;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.dp-tab{flex:1;padding:5px 4px;font-size:10px;cursor:pointer;text-align:center;background:var(--bg2);color:var(--text2);border:none;transition:all .15s;line-height:1.3}
+.dp-tab:not(:last-child){border-right:0.5px solid var(--border)}
+.dp-tab.on{background:var(--bg);color:var(--text);font-weight:500}
+.dp-body{padding:11px 13px}
+.wb{background:var(--bg2);border-left:3px solid rgba(0,0,0,.15);padding:8px 11px;border-radius:0 var(--rs) var(--rs) 0;margin-bottom:8px}
+.wb p{font-size:12px;color:var(--text2);line-height:1.65}
+.il{list-style:none}
+.il li{font-size:12px;color:var(--text2);padding:2px 0 2px 12px;position:relative;line-height:1.5}
+.il li::before{content:"→";position:absolute;left:0;font-size:10px;color:var(--text3);top:3px}
+.ef-box{background:var(--bg2);border-radius:var(--rs);padding:9px 11px;margin-bottom:8px}
+.ef-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:3px}
+.ef-stat{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.ef-mech{font-size:11px;color:var(--text2);line-height:1.6;margin-bottom:4px}
+.ef-lim{font-size:11px;color:var(--text3);font-style:italic;border-left:2px solid var(--border);padding-left:7px;line-height:1.45}
+.ll{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin:8px 0 5px}
+.lcs{display:flex;flex-direction:column;gap:4px}
+.lc{border:0.5px solid var(--border);border-radius:var(--rs);padding:7px 9px;background:var(--bg)}
+.lct{font-size:10px;font-weight:500;margin-bottom:1px}
+.lctt{font-size:11px;font-weight:500;color:var(--text);margin-bottom:2px}
+.lcd{font-size:10px;color:var(--text2);line-height:1.4;margin-bottom:3px}
+.lcl{font-size:10px;color:#185FA5;text-decoration:none}
+.lcl:hover{text-decoration:underline}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.vc{border:0.5px solid var(--border);border-radius:var(--rs);padding:8px 10px;background:var(--bg)}
+.vcl{font-size:10px;font-weight:500;margin-bottom:3px}
+.vct{font-size:11px;color:var(--text2);line-height:1.45}
+.cycle-box{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--rs);padding:9px 11px;margin-bottom:8px}
+.cycle-lbl{font-size:10px;font-weight:500;color:#633806;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.cs{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#712B13;line-height:1.45;margin-bottom:3px}
+.ca{font-size:10px;color:#BA7517;flex-shrink:0;padding-top:2px}
+.scaf-note{background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:var(--rs);padding:8px 11px;margin-bottom:8px;font-size:11px;color:#3C3489;line-height:1.55}
+.disc-box{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--rs);padding:9px 11px;margin-bottom:8px}
+.disc-lbl{font-size:10px;font-weight:500;color:#633806;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.disc-card{background:#FAC775;border-radius:var(--rs);padding:6px 8px}
+.disc-t{font-size:11px;font-weight:500;color:#412402;margin-bottom:2px}
+.disc-s{font-size:10px;color:#633806;line-height:1.35}
+@media(max-width:500px){.vgrid{grid-template-columns:1fr}.found-cols{grid-template-columns:1fr}.disc-grid{grid-template-columns:1fr}.s2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Визия за успешния ученик — NWT</h1>
+<p class="sub">Интерактивна сграда на грамотността · Кликни върху всеки елемент</p>
+
+<div class="sky">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+
+<div class="roof-wrap">
+  <svg class="roof" viewBox="0 0 640 72" xmlns="http://www.w3.org/2000/svg" style="cursor:pointer" onclick="op('star')">
+    <polygon points="320,4 632,68 8,68" fill="#534AB7"/>
+    <polygon points="320,4 632,68 8,68" fill="none" stroke="#3C3489" stroke-width="1"/>
+    <text x="320" y="33" text-anchor="middle" font-size="12" font-weight="500" fill="#EEEDFE" font-family="Arial,sans-serif">Визия за успешния ученик</text>
+    <text x="320" y="50" text-anchor="middle" font-size="10" fill="#CECBF6" font-family="Arial,sans-serif">"От мен зависи" — кликни за шестте измерения</text>
+  </svg>
+</div>
+
+<div class="wall-panels">
+  <div class="wp wp-left" style="background:#EEEDFE;border-color:#AFA9EC" onclick="op('kogn')">
+    <div class="wp-label">Когн. стратегии</div>
+    <div class="wp-bar" style="height:72px;background:linear-gradient(180deg,#AFA9EC,#3C3489)"></div>
+  </div>
+  <div class="wp-main">
+    <div class="house-body" style="border-left:none;border-right:none;border-top:none">
+      <div class="storey s1">
+        <div class="room" style="background:#E1F5EE;border-color:#5DCAA5" onclick="op('results')">
+          <div class="room-lbl" style="color:#085041">Академични резултати</div>
+          <div class="room-title" style="color:#085041">НВО · PISA мислене · приложимост</div>
+          <div class="room-sub" style="color:#0F6E56">Измеримият израз на всичко под него</div>
+          <div class="room-arr" style="color:#1D9E75">›</div>
+          <div class="elev-strip" onclick="ev(event,'elevator')">
+            <div class="elev-line"></div>
+            <div class="elev-btn">↕</div>
+          </div>
+        </div>
+      </div>
+      <div class="storey s2">
+        <div class="room" style="background:#FAEEDA;border-color:#EF9F27" onclick="op('reading')">
+          <div class="room-lbl" style="color:#633806">Четивна грамотност в предмета</div>
+          <div class="room-title" style="color:#633806">Четене за да се учи</div>
+          <div class="room-sub" style="color:#854F0B">Мисля като историк, физик, математик...</div>
+          <div class="room-arr" style="color:#BA7517">›</div>
+        </div>
+        <div class="room" style="background:#FAECE7;border-color:#F0997B" onclick="op('bazova')">
+          <div class="room-lbl" style="color:#712B13">Базова грамотност</div>
+          <div class="room-title" style="color:#712B13">Учене да се чете</div>
+          <div class="room-sub" style="color:#993C1D">Декодиране, разбиране, речник</div>
+          <div class="room-arr" style="color:#D85A30">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wp wp-right" style="background:#EEEDFE;border-color:#AFA9EC" onclick="op('meta')">
+    <div class="wp-bar" style="height:72px;background:linear-gradient(180deg,#AFA9EC,#3C3489)"></div>
+    <div class="wp-label">Метакогн. стратегии</div>
+  </div>
+</div>
+
+<div class="found-wrap">
+  <div class="found-header">
+    <div class="found-title">Условия за учене</div>
+    <div class="found-sub">Основата, без която нищо не стои</div>
+  </div>
+  <div class="found-cols">
+    <div class="fc" onclick="op('bezop')">
+      <div class="fct">Безопасно е да грешим и да питаме</div>
+      <div class="fcs">Грешката е информация, не провал</div>
+    </div>
+    <div class="fc" onclick="op('prinadl')">
+      <div class="fct">Всички са приети като личности</div>
+      <div class="fcs">Принадлежност — не само като ученици</div>
+    </div>
+    <div class="fc" onclick="op('satrud')">
+      <div class="fct">Учим се заедно и един от друг</div>
+      <div class="fcs">Сътрудничество, не конкуренция</div>
+    </div>
+    <div class="fc" onclick="op('samoreg')">
+      <div class="fct">Регулираме себе си</div>
+      <div class="fcs">Емоции, усилия, мисли, поведение</div>
+    </div>
+  </div>
+</div>
+<div class="ground"></div>
+<div class="grass"></div>
+
+<div class="leg">
+  <div class="li"><div class="ld" style="background:#7F77DD"></div>Когн. стратегии (ляво)</div>
+  <div class="li"><div class="ld" style="background:#3C3489"></div>Метакогн. стратегии (дясно)</div>
+  <div class="li"><div class="ld" style="background:#EF9F27;border-radius:50%"></div>Самоефикасност — асансьор</div>
+</div>
+
+<div id="dpo" style="display:none"><div id="dpi"></div></div>
+</div>
+
+<script>
+const D={
+  star:{badge:'"От мен зависи"',bc:'#EEEDFE',tc:'#3C3489',ac:'#7F77DD',title:'Визия за успешния ученик',tabs:['Шестте измерения','Защо тази визия','Литература'],vision:[{l:'Функционално грамотен',tc:'#085041',text:'Чете, разбира и използва текст в реалния живот — в която и да е предметна област. Ориентира се в сложна информация и взима информирани решения.'},{l:'Умее да учи',tc:'#3C3489',text:'Знае как да придобива ново знание самостоятелно. Планира, следи разбирането си, коригира стратегията. Ученето не спира с края на урока.'},{l:'Вярва в себе си',tc:'#633806',text:'Знае, че с усилие може да расте — не само с талант. Не се отказва при трудност. Вижда провала като информация, не като присъда.'},{l:'Участва в общността',tc:'#0C447C',text:'Допринася, поема отговорност, изгражда позитивни отношения. Знае, че от него зависи нещо — в класа, в семейството, в обществото.'},{l:'Мисли критично',tc:'#27500A',text:'Оценява информация, разпознава манипулация, взима осъзнати решения. Аргументира позицията си и разглежда проблем от различни ъгли.'},{l:'Емоционално интелигентен',tc:'#712B13',text:'Познава емоциите и ценностите си, регулира реакциите си. Проявява емпатия и изгражда здрави отношения с другите.'}],why:'NWT не претендира да постигне пълното "От мен зависи" за две години — развива фундамента. Всяко от шестте измерения изисква години последователна подкрепа.',ef:{stat:'Agency → 2–3x по-висока вероятност за завършване на средно образование',mech:'PISA 2022 България: само 47% достигат минималното ниво по четене. Agency и самостоятелното учене са ключови.',limit:'Не се измерва краткосрочно. NWT допринася към условията — не претендира agency като директен резултат.',lit:[{type:'OECD рамка',tc:'#3C3489',bc:'#EEEDFE',title:'OECD — Student Agency (2019)',desc:'Концептуалната рамка за ученическа agency.',url:'https://www.oecd.org/education/2030-project/teaching-and-learning/learning/student-agency/'}]}},
+  elevator:{badge:'Асансьорът',bc:'#FAEEDA',tc:'#633806',ac:'#EF9F27',title:'Самоефикасността — асансьорът',tabs:['Какво е','Цикълът','Ефект и литература'],why:'Самоефикасността е асансьорът — движи се нагоре и надолу между всички нива. Изниква от реалния успех и подхранва движението нагоре. Не се преподава директно.',mech:[],cycle:[{step:'Добре проектирана задача — правилна трудност',arr:'↓'},{step:'Ученикът успява — реален успех в предизвикателна задача',arr:'↓'},{step:'Самоефикасността се повишава',arr:'↓'},{step:'Ученикът влага повече усилие',arr:'↓'},{step:'Използва когн. и метакогн. стратегии по-активно',arr:'↓'},{step:'Научава по-добре → нов реален успех → цикълът се затваря',arr:'↺'}],ef:{stat:'Hattie d=0.92 · сред топ 10 фактора за академичен успех',mech:'Bandura: самоефикасността е най-силно повлияна от реален успех в предизвикателна задача.',limit:'Специфична за предмета — не се прехвърля автоматично.',lit:[{type:'Теория',tc:'#633806',bc:'#FAEEDA',title:'Bandura (1994) — Self-Efficacy',desc:'Основополагащата теория.',url:'https://www.uky.edu/~eushe2/Bandura/BanduraSelfEfficacy1994.pdf'},{type:'За практиката',tc:'#085041',bc:'#E1F5EE',title:'EEF — Feedback Guidance Report',desc:'Как обратната връзка изгражда самоефикасност.',url:'https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback'}]}},
+  kogn:{badge:'Ляво скеле',bc:'#EEEDFE',tc:'#3C3489',ac:'#7F77DD',title:'Когнитивни стратегии за учене',tabs:['Какво е','Механизъм','Ефект и литература'],why:'Когнитивните стратегии са конкретните инструменти за учене. Лявото скеле — крепи сградата и остава когато учителят го няма.',mech:['Извличане от паметта: самостоятелно припомняне — по-силно от повторното четене','Разпределена практика: учене на интервали — по-ефективно от масирано учене','Задълбочаване: обясни защо — свързва новото с вече известното','Резюмиране: синтез с минимум думи — принуждава приоритизация'],ef:{stat:'Извличане от паметта: +10–15% запаметяване · Разпределена практика: -40% забравяне',mech:'Dunlosky et al. (2013): тези два метода имат най-силна доказателствена база.',limit:'Трябва да се преподават явно.',lit:[{type:'Мета-анализ',tc:'#3C3489',bc:'#EEEDFE',title:'Dunlosky et al. (2013) — Learning Techniques',desc:'10 стратегии: кои работят и кои не.',url:'https://journals.sagepub.com/doi/10.1177/1529100612453266'},{type:'За практиката',tc:'#085041',bc:'#E1F5EE',title:'Rosenshine — Principles of Instruction',desc:'10 принципа за ефективно преподаване.',url:'https://www.aft.org/sites/default/files/Rosenshine.pdf'}]}},
+  meta:{badge:'Дясно скеле',bc:'#EEEDFE',tc:'#3C3489',ac:'#534AB7',title:'Метакогнитивни стратегии',tabs:['Какво е','Механизъм','Ефект и литература'],why:'Метакогнитивните стратегии са мисленето за собственото мислене. Дясното скеле — без него ученикът не може да управлява сам ученето си.',mech:['Планиране: "Каква е целта? Каква стратегия ще използвам?" — преди задача','Мониторинг: "Разбирам ли? Работи ли стратегията?" — по време','Корекция: "Какво правя различно?" — адаптация при затруднение','Рефлексия: "Какво научих? Какво бих направил по-добре?" — след задача'],ef:{stat:'EEF: метакогниция → +7 месеца напредък · най-висок резултат в Toolkit',mech:'Особено силен ефект при ученици в неравностойно положение.',limit:'Изисква явно преподаване и моделиране от учителя.',lit:[{type:'EEF наръчник',tc:'#3C3489',bc:'#EEEDFE',title:'EEF — Metacognition & Self-regulated Learning',desc:'+7 месеца ефект. 7 препоръки. Безплатно.',url:'https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition'}]}},
+  results:{badge:'Академични резултати',bc:'#E1F5EE',tc:'#085041',ac:'#1D9E75',title:'Академични резултати — по-широка концепция',tabs:['Какво включва','Данните за България','Литература'],why:'Академичните резултати не са само оценки и НВО. Три нива: формални измерения, PISA мислене, и реален трансфер на знанието.',mech:['НВО: стандартизирана мярка за четивна и математическа компетентност','Годишни оценки: напредък в конкретния предмет','PISA ниво 2+: способност за решаване на прости реални проблеми','Добавена стойност: напредъкът спрямо изходното ниво','Приложимост: може ли ученикът да използва знанието в нов контекст?'],ef:{stat:'PISA 2022: 53% под базово ниво по четене · 54% по математика',mech:'PISA 2022 България: само 47% по четене (OECD: 74%); 46% по математика (OECD: 69%). Разликата по СИС — 108 точки.',limit:'НВО измерва ограничен спектър. Нужни са качествени данни.',lit:[{type:'ЗвЧ доклад',tc:'#085041',bc:'#E1F5EE',title:'Заедно в час — "Отличниците на НВО, за които не говорим"',desc:'Неравенството в НВО — кои ученици остават невидими зад средните данни.',url:'https://zaednovchas.bg/nvo-otlichnici/'},{type:'PISA',tc:'#3C3489',bc:'#EEEDFE',title:'PISA 2022 — Bulgaria Factsheet',desc:'Математика 417 т., четене 404 т., науки 421 т.',url:'https://www.oecd.org/pisa/data/2022database/'},{type:'PIRLS',tc:'#633806',bc:'#FAEEDA',title:'PIRLS 2021 — България',desc:'Среден резултат 540 т.; 7% под ниското равнище.',url:'https://pirls2021.org/results/'}]}},
+  reading:{badge:'Четивна грамотност в предмета',bc:'#FAEEDA',tc:'#633806',ac:'#BA7517',title:'Четивна грамотност в предмета — четене за да се учи',tabs:['Какво е','Предметното мислене','Ефект и литература'],why:'Четенето за да се учи е повече от разбиране на текст. В предметен контекст означава да четеш и мислиш като историк, физик, биолог или математик. Всяка дисциплина има свои жанрове на текст и свой начин на аргументиране. Учителят е незаменим — само биологът знае как се чете научна статия; само историкът знае как се анализира извор.',mech:['Преди четенето: активирам предишно знание, поставям въпрос','По време: следя разбирането — потвърждавам, коригирам, отбелязвам ново','След четенето: схема главна идея → поддържащи → детайли → синтез','Езиково производство: обяснявам с чужди думи — задълбочава разбирането','Речников мост: ключови понятия преди четенето'],discNote:'Мислене като историк: Какъв е изворът? Кой го е написал и защо? Заслужава ли доверие?\nМислене като физик: Каква е хипотезата? Какви са доказателствата? Може ли да се повтори?\nМислене като математик: Какво е дадено? Какво търсим? Работи ли решението при крайни случаи?\nМислене като биолог: Каква е функцията? Каква е структурата? Как едното определя другото?',scafNote:'Четивните стратегии са когн. и метакогн. стратегии приложени към текст. Скелето подпира директно: планирането е метакогниция, извличането е когнитивна стратегия. Предметното мислене е целта, стратегиите са инструментът.',ef:{stat:'EEF: +4 месеца · Boulware-Gooden: 20% подобрение за 5 седмици',mech:'Shanahan & Shanahan (2008): дисциплинарната грамотност изисква предметно-специфично преподаване. Именно затова NWT учи всеки учител да преподава грамотност в своя предмет.',limit:'Предметното мислене се развива бавно. NWT поставя основите.',lit:[{type:'Ключово изследване',tc:'#633806',bc:'#FAEEDA',title:'Shanahan & Shanahan (2008) — Disciplinary Literacy',desc:'Защо четенето в история е различно от четенето в химия.',url:'https://www.jstor.org/stable/40346998'},{type:'Изследване',tc:'#085041',bc:'#E1F5EE',title:'Boulware-Gooden et al. (2007)',desc:'20% по-добро разбиране, 40% по-богат речник за 5 седмици.',url:'https://www.readingrockets.org/topics/comprehension/articles/instruction-metacognitive-strategies-enhances-reading-comprehension-and'},{type:'EEF',tc:'#854F0B',bc:'#FAEEDA',title:'EEF — Improving Literacy in Secondary Schools',desc:'6 препоръки за грамотност в предметните часове.',url:'https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/literacy-ks3-ks4'}]}},
+  bazova:{badge:'Базова грамотност',bc:'#FAECE7',tc:'#712B13',ac:'#D85A30',title:'Базова грамотност — учене да се чете',tabs:['Какво е','Механизъм','Ефект и литература'],why:'Базовата грамотност е предпоставката за всичко останало. 20% от децата в България имат различен майчин език от българския.',mech:['Декодиране: разпознаване на думи — трябва да е автоматизирано','Разбиране на буквалното значение: зависи критично от речниковия запас','Ученици с беден речник в 3. клас изостават до края на образованието','Без стабилна основа ресурсите отиват в декодиране вместо в мислене'],ef:{stat:'PIRLS 2021: 7% под ниското равнище · 120 точки разлика по СИС',mech:'PIRLS 2021: среден резултат 540 т. — над средното. Но 22% не достигат средното равнище.',limit:'Базовата грамотност се формира предимно в началното училище.',lit:[{type:'Изследване',tc:'#712B13',bc:'#FAECE7',title:'Biemiller & Slonim (2001)',desc:'Речниковият запас като предиктор за четивна компетентност.',url:'https://www.jstor.org/stable/1163111'},{type:'PIRLS',tc:'#085041',bc:'#E1F5EE',title:'PIRLS 2021 — България',desc:'Среден резултат 540 т.; 7% под ниското равнище.',url:'https://pirls2021.org/results/'}]}},
+  bezop:{badge:'Условие за учене',bc:'#E6F1FB',tc:'#0C447C',ac:'#378ADD',title:'Безопасно е да грешим и да питаме',tabs:['Какво е','Механизъм','Литература'],why:'Без психологическа безопасност нищо останало не работи. Ученик, страхуващ се да греши публично, не рискува когнитивно.',mech:['Грешката е информация, не провал — нормализирана публично от учителя','"Не разбирам" е смелост, не слабост','Учителят мисли на глас и показва собствената си несигурност','PISA 2022: 10% не се чувстват сигурни в класната стая'],ef:{stat:'Edmondson: психологическа безопасност → най-силен предиктор за учебно поведение',mech:'Дженсън: заплахата активира амигдалата — учениците буквално не могат да учат когато не се чувстват сигурни.',limit:'Гради се с месеци и се руши с минути.',lit:[{type:'Теория',tc:'#0C447C',bc:'#E6F1FB',title:'Edmondson — Psychological Safety',desc:'Оригиналната концепция.',url:'https://www.jstor.org/stable/2666999'},{type:'Книга',tc:'#185FA5',bc:'#E6F1FB',title:'Ерик Дженсън — "Да преподаваме с мисъл за бедността"',desc:'Как бедността влияе на мозъка и ученето.',url:'https://knizhen-pazar.net/books/search?in=author&q=%D0%95%D1%80%D0%B8%D0%BA+%D0%94%D0%B6%D0%B5%D0%BD%D1%81%D1%8A%D0%BD'}]}},
+  prinadl:{badge:'Условие за учене',bc:'#E6F1FB',tc:'#0C447C',ac:'#378ADD',title:'Всички са приети като личности',tabs:['Какво е','Механизъм','Литература'],why:'Принадлежността е усещането "аз съм прието тук — като личност, не само като ученик". Предсказва завършването по-силно от уменията при ученици в риск.',mech:['Учителят познава ученика — интереси, мечти, контекст извън класната стая','Ценен съм независимо от оценките','Имам поне едно значимо отношение с възрастен в училище','PISA 2022: 28% се чувстват като аутсайдери — над OECD средното от 17%'],ef:{stat:'PISA 2022 България: 28% като аутсайдери · 24% самотни в училище',mech:'Roorda et al.: качеството на отношението учител-ученик обяснява 35% от вариацията в ангажирането.',limit:'Зависи от цялостния климат.',lit:[{type:'Мета-анализ',tc:'#0C447C',bc:'#E6F1FB',title:'Roorda et al. (2017)',desc:'99 изследвания: отношението учител-ученик и ангажирането.',url:'https://doi.org/10.3102/0034654311421793'}]}},
+  satrud:{badge:'Условие за учене',bc:'#E6F1FB',tc:'#0C447C',ac:'#378ADD',title:'Учим се заедно и един от друг',tabs:['Какво е','Механизъм','Литература'],why:'Сътрудничеството е среда, в която учениците учат заедно — не в изолация и конкуренция.',mech:['Обяснявам на съученик — задълбочава собственото ми разбиране','Различните гледни точки обогатяват мисленето','Учителят проектира структурирано сътрудничество','Нормирана е взаимопомощта, не конкуренцията'],ef:{stat:'EEF: collaborative learning → +5 месеца напредък',mech:'Когато е структурирано, съвместното учене е едно от най-ефективните средства.',limit:'Неструктурираното групово учене може да е по-малко ефективно.',lit:[{type:'EEF',tc:'#0C447C',bc:'#E6F1FB',title:'EEF — Collaborative Learning',desc:'+5 месеца ефект.',url:'https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/collaborative-learning-approaches'}]}},
+  samoreg:{badge:'Условие за учене',bc:'#E6F1FB',tc:'#0C447C',ac:'#378ADD',title:'Регулираме себе си',tabs:['Какво е','Механизъм','Литература'],why:'Саморегулирането е способността да управляваш емоциите, усилията, мислите и поведението — особено при трудност. Условие за учене, не негов резултат.',mech:['Регулиране на емоциите: управлявам тревожността при трудности','Регулиране на усилията: продължавам дори когато е трудно','Регулиране на мислите: насочвам вниманието към задачата','Регулиране на поведението: следвам правила и рутини самостоятелно'],ef:{stat:'Duckworth: саморегулиране предсказва успех по-силно от IQ',mech:'Дженсън: в контекст на хроничен стрес саморегулирането е по-слабо развито — неврологичен ефект, не липса на воля.',limit:'Развива се бавно. NWT е само един от многото контексти.',lit:[{type:'Книга',tc:'#0C447C',bc:'#E6F1FB',title:'Ерик Дженсън — "Да преподаваме с мисъл за бедността"',desc:'Как стресът влияе на саморегулирането.',url:'https://knizhen-pazar.net/books/search?in=author&q=%D0%95%D1%80%D0%B8%D0%BA+%D0%94%D0%B6%D0%B5%D0%BD%D1%81%D1%8A%D0%BD'},{type:'EEF',tc:'#185FA5',bc:'#E6F1FB',title:'EEF — Social and Emotional Learning',desc:'Ефектът на SEL върху академичните резултати.',url:'https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/social-and-emotional-learning'}]}}
+};
+
+let cur=null,curTab=0;
+function ev(e,k){e.stopPropagation();op(k);}
+function op(k){cur=k;curTab=0;render();}
+function render(){
+  const d=D[cur];if(!d)return;
+  const tabs=d.tabs.map((t,i)=>`<button class="dp-tab${i===curTab?' on':''}" onclick="st(${i})">${t}</button>`).join('');
+  let body='';
+  if(cur==='star'){
+    if(curTab===0){const cards=d.vision.map(v=>`<div class="vc"><div class="vcl" style="color:${v.tc}">${v.l}</div><div class="vct">${v.text}</div></div>`).join('');body=`<div class="vgrid">${cards}</div>`;}
+    else if(curTab===1){body=`<div class="wb"><p>${d.why}</p></div><div class="ef-box"><div class="ef-stat">${d.ef.stat}</div><div class="ef-mech">${d.ef.mech}</div><div class="ef-lim">${d.ef.limit}</div></div>`;}
+    else{const lit=d.ef.lit.map(l=>`<div class="lc"><div class="lct" style="color:${l.tc}">${l.type}</div><div class="lctt">${l.title}</div><div class="lcd">${l.desc}</div><a class="lcl" href="${l.url}" target="_blank">Отвори →</a></div>`).join('');body=`<div class="lcs">${lit}</div>`;}
+  } else if(cur==='elevator'){
+    if(curTab===0){body=`<div class="wb"><p>${d.why}</p></div>`;}
+    else if(curTab===1){const steps=d.cycle.map(s=>`<div class="cs"><span class="ca">${s.arr}</span><span>${s.step}</span></div>`).join('');body=`<div class="cycle-box"><div class="cycle-lbl">Цикълът на самоефикасността</div>${steps}</div>`;}
+    else{const e=d.ef;const lit=e.lit.map(l=>`<div class="lc"><div class="lct" style="color:${l.tc}">${l.type}</div><div class="lctt">${l.title}</div><div class="lcd">${l.desc}</div><a class="lcl" href="${l.url}" target="_blank">Отвори →</a></div>`).join('');body=`<div class="ef-box"><div class="ef-lbl">Ефект</div><div class="ef-stat">${e.stat}</div><div class="ef-mech">${e.mech}</div><div class="ef-lim">${e.limit}</div></div><div class="ll">Литература</div><div class="lcs">${lit}</div>`;}
+  } else if(cur==='reading'){
+    if(curTab===0){body=`<div class="wb"><p>${d.why}</p></div>`;}
+    else if(curTab===1){const examples=d.discNote.split('\n').map(l=>{const[title,...rest]=l.split(':');return`<div class="disc-card"><div class="disc-t">${title}</div><div class="disc-s">${rest.join(':').trim()}</div></div>`;}).join('');body=`<div class="disc-box"><div class="disc-lbl">Мислене в различните дисциплини</div><div class="disc-grid">${examples}</div></div><div class="scaf-note">${d.scafNote}</div>`;}
+    else{const e=d.ef;const lit=e.lit.map(l=>`<div class="lc"><div class="lct" style="color:${l.tc}">${l.type}</div><div class="lctt">${l.title}</div><div class="lcd">${l.desc}</div><a class="lcl" href="${l.url}" target="_blank">Отвори →</a></div>`).join('');body=`<div class="ef-box"><div class="ef-lbl">Ефект</div><div class="ef-stat">${e.stat}</div><div class="ef-mech">${e.mech}</div><div class="ef-lim">${e.limit}</div></div><div class="ll">Литература</div><div class="lcs">${lit}</div>`;}
+  } else {
+    if(curTab===0){body=`<div class="wb"><p>${d.why}</p></div>${d.mech&&d.mech.length?'<ul class="il">'+d.mech.map(m=>`<li>${m}</li>`).join('')+'</ul>':''}`;}
+    else if(curTab===1){body=`<div class="ef-box"><div class="ef-lbl">Ефект</div><div class="ef-stat">${d.ef.stat}</div><div class="ef-mech">${d.ef.mech}</div><div class="ef-lim">${d.ef.limit}</div></div>`;}
+    else{const lit=d.ef.lit.map(l=>`<div class="lc"><div class="lct" style="color:${l.tc}">${l.type}</div><div class="lctt">${l.title}</div><div class="lcd">${l.desc}</div><a class="lcl" href="${l.url}" target="_blank">Отвори →</a></div>`).join('');body=`<div class="lcs">${lit}</div>`;}
+  }
+  document.getElementById('dpi').innerHTML=`<div class="dp"><div class="dp-head" style="background:${d.bc}"><div><span class="dp-badge" style="background:${d.ac}20;color:${d.tc}">${d.badge}</span><div class="dp-title">${d.title}</div></div><button class="dp-x" onclick="cls()">затвори</button></div><div class="dp-tabs">${tabs}</div><div class="dp-body">${body}</div></div>`;
+  document.getElementById('dpo').style.display='block';
+  setTimeout(()=>document.getElementById('dpo').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+function st(i){curTab=i;render();}
+function cls(){document.getElementById('dpo').style.display='none';cur=null;}
+</script>
+</body>
+</html>
